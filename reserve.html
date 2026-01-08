@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reserva — Rafa Boat</title>
+
+<style>
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#000;
+  color:#fff;
+  padding-top:90px;
+}
+
+/* ===== HEADER FIXO ===== */
+header{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  z-index:1000;
+  background:rgba(0,0,0,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,215,0,.25);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 24px;
+}
+
+/* ===== BRAND ===== */
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:40px;height:40px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#d4af37,#ffd700);
+  color:#000;
+  font-weight:900;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.brand-title{font-weight:700}
+
+/* ===== MENU ===== */
+nav{display:flex;gap:22px}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+  position:relative;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;left:0;
+  width:0;height:2px;
+  background:#ffd700;
+  transition:.3s;
+}
+nav a:hover::after{width:100%}
+
+/* ===== CONTAINER ===== */
+.container{max-width:900px;margin:auto;padding:24px}
+
+/* ===== SECTION ===== */
+.section{
+  background:#0b0b0b;
+  border:1px solid rgba(255,215,0,.15);
+  border-radius:18px;
+  padding:28px;
+  margin-bottom:24px;
+}
+h1{font-size:28px;color:#ffd700;margin-bottom:6px}
+h4{color:#ffd700;margin-bottom:8px}
+.small{font-size:14px;opacity:.85}
+
+/* ===== FORM ===== */
+.form-row{display:flex;gap:14px;margin-top:14px}
+label{font-size:14px;opacity:.9}
+input,select{
+  width:100%;
+  padding:12px;
+  margin-top:4px;
+  border-radius:10px;
+  border:1px solid rgba(255,215,0,.3);
+  background:#000;
+  color:#fff;
+}
+input:focus,select:focus{outline:none;border-color:#ffd700}
+
+/* ===== BUTTON ===== */
+.btn{
+  background:linear-gradient(135deg,#d4af37,#ffd700);
+  color:#000;
+  padding:14px 20px;
+  border:none;
+  border-radius:30px;
+  font-weight:700;
+  cursor:pointer;
+}
+.btn:hover{opacity:.9}
+
+/* ===== PIX BOX ===== */
+.info-box{
+  background:#050505;
+  border:1px dashed #ffd700;
+  border-radius:14px;
+  padding:18px;
+  text-align:center;
+  margin-top:18px;
+}
+
+/* ===== STATUS ===== */
+#statusReserva{
+  display:none;
+  margin-top:14px;
+  color:#22c55e;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo"></div>
+    <div class="brand-title">Rafa Boat</div>
+  </div>
+  <nav>
+    <a href="index.html">Passeios</a>
+    <a href="gallery.html">Galeria</a>
+    <a href="reserve.html">Reservar</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="section">
+  <h1>Reserva Premium</h1>
+  <p class="small">Pagamento rápido, seguro e atendimento exclusivo.</p>
+
+  <form id="reserveForm">
+
+    <div class="form-row">
+      <div style="flex:1">
+        <label>Nome completo</label>
+        <input id="name" required placeholder="Seu nome">
+      </div>
+      <div style="width:160px">
+        <label>Pessoas</label>
+        <input id="people" type="number" min="1" value="2">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div>
+        <label>Horário</label>
+        <select id="time"></select>
+      </div>
+      <div>
+        <label>Pagamento</label>
+        <select id="payment">
+          <option value="pix">Pix</option>
+          <option value="credit">Crédito (+R$5)</option>
+          <option value="debit">Débito (+R$5)</option>
+          <option value="cash">Dinheiro</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="small" style="margin-top:14px">
+      <p>Preço: R$70,00 por pessoa</p>
+      <p>Taxa preservação: R$5,00</p>
+    </div>
+
+    <div style="margin-top:14px">
+      <strong>Total:</strong> <span id="total">R$ 0,00</span>
+    </div>
+
+    <!-- PIX -->
+    <div id="pixBox" class="info-box" style="display:none">
+      <h4>Pagamento Pix</h4>
+      <p>Escaneie o QR Code</p>
+      <img id="pixQr" style="max-width:220px;border-radius:12px;margin:12px auto">
+      <p><strong>Chave Pix:</strong> 84999999999</p>
+    </div>
+
+    <div style="margin-top:20px">
+      <button class="btn" type="submit">Finalizar no WhatsApp</button>
+    </div>
+
+    <p id="statusReserva">✅ Reserva enviada com sucesso!</p>
+
+  </form>
+</section>
+
+</main>
+
+<script>
+/* HORÁRIOS */
+const timeSelect=document.getElementById("time");
+["09:00","10:20","11:40","13:00","14:20","15:40","16:20"]
+.forEach(h=>{
+  const o=document.createElement("option");
+  o.value=h;o.textContent=h;
+  timeSelect.appendChild(o);
+});
+
+/* TOTAL + PIX */
+const people=document.getElementById("people");
+const payment=document.getElementById("payment");
+const totalEl=document.getElementById("total");
+
+function gerarPix(valor){
+  const payload=`PIX RAFA BOAT ${valor}`;
+  document.getElementById("pixQr").src=
+  `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(payload)}`;
+}
+
+function calcular(){
+  const p=parseInt(people.value)||0;
+  const add=(payment.value==="credit"||payment.value==="debit")?5:0;
+  const total=p*(70+5+add);
+  totalEl.textContent=`R$ ${total.toFixed(2).replace('.',',')}`;
+
+  if(payment.value==="pix"){
+    pixBox.style.display="block";
+    gerarPix(total.toFixed(2));
+  }else{
+    pixBox.style.display="none";
+  }
+}
+people.oninput=calcular;
+payment.onchange=calcular;
+document.addEventListener("DOMContentLoaded",calcular);
+
+/* WHATSAPP */
+reserveForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  const msg=`Reserva Rafa Boat%0A
+Nome: ${name.value}%0A
+Pessoas: ${people.value}%0A
+Horário: ${time.value}%0A
+Pagamento: ${payment.value}%0A
+Total: ${totalEl.textContent}`;
+
+  window.open(`https://wa.me/5584999045759?text=${msg}`,"_blank");
+
+  statusReserva.style.display="block";
+  setTimeout(()=>{
+    reserveForm.reset();
+    calcular();
+  },2000);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeria | Rafa Boat</title>
+
+<style>
+:root{
+  --preto:#0b0b0b;
+  --preto2:#121212;
+  --dourado:#d4af37;
+  --dourado2:#b8962e;
+  --branco:#ffffff;
+  --cinza:#bdbdbd;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',Arial,sans-serif;
+}
+
+body{
+  background:var(--preto);
+  color:var(--branco);
+}
+
+/* ===== HEADER ===== */
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  padding:14px 8%;
+  background:rgba(0,0,0,.75);
+  backdrop-filter:blur(8px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+header h2{
+  color:var(--dourado);
+  font-size:18px;
+}
+
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+}
+
+nav a:last-child{
+  background:var(--dourado);
+  color:#000;
+  padding:8px 16px;
+  border-radius:20px;
+}
+
+/* ===== MAIN ===== */
+main{
+  padding-top:120px;
+}
+
+/* ===== TÍTULO ===== */
+.section-title{
+  padding:0 8% 40px;
+}
+
+.section-title h1{
+  font-size:42px;
+}
+
+.section-title h1 span{
+  color:var(--dourado);
+}
+
+.section-title p{
+  margin-top:10px;
+  color:var(--cinza);
+}
+
+/* ===== GRID GALERIA ===== */
+.grid{
+  padding:0 8% 80px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:26px;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:#000;
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid rgba(212,175,55,.25);
+  transition:.4s;
+  animation:fadeUp .8s ease forwards;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+/* IMAGEM */
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+/* CONTEÚDO */
+.card .content{
+  padding:18px;
+}
+
+.card h3{
+  color:var(--dourado);
+  font-size:16px;
+}
+
+.card p{
+  font-size:14px;
+  color:#aaa;
+  margin:6px 0;
+}
+
+/* AVALIAÇÃO */
+.rating{
+  color:var(--dourado);
+  font-size:14px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#000;
+  text-align:center;
+  padding:30px;
+  color:#777;
+  font-size:14px;
+}
+
+/* ===== WHATSAPP ===== */
+.whatsapp{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:linear-gradient(135deg,var(--dourado),var(--dourado2));
+  color:#000;
+  padding:16px 22px;
+  border-radius:50px;
+  font-weight:700;
+  text-decoration:none;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);
+  animation:pulse 2s infinite;
+  z-index:999;
+}
+
+/* ===== ANIMAÇÕES ===== */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+/* ===== RESPONSIVO ===== */
+@media(max-width:800px){
+  header nav{display:none;}
+  .section-title h1{font-size:34px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2> Rafa Boat</h2>
+  <nav>
+    <a href="index.html">Passeios</a>
+    <a href="gallery.html">Galeria</a>
+    <a href="reserve.html">Reservar</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="section-title">
+  <h1>Momentos <span>Inesquecíveis</span></h1>
+  <p>Experiências reais vividas por nossos clientes na Lagoa de Guaraíras.</p>
+</section>
+
+<section class="grid">
+
+  <!-- CARD 1 -->
+  <div class="card">
+    <img src="https://fcf51e9cb1.clvaw-cdnwnd.com/22d6f83774c3e261d0bcb7364e77ab83/200005161-8f7248f726/Passeio%20de%20lancha%20em%20Pipa%20RN.jpeg">
+    <div class="content">
+      <h3>Passeio Perfeito</h3>
+      <div class="rating">★★★★★</div>
+      <p>“Experiência incrível, super confortável e organizada.”</p>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="card">
+    <img src="https://pipa.tur.br/wp-content/uploads/2024/12/WhatsApp-Image-2024-11-18-at-12.03.08-1.jpeg">
+    <div class="content">
+      <h3>Banco de Areia</h3>
+      <div class="rating">★★★★★</div>
+      <p>“Lugar lindo, fotos maravilhosas. Recomendo demais!”</p>
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="card">
+    <img src="https://static.wixstatic.com/media/b10c56_eca8b0fb61164b668211e43eb0f738f9~mv2.png">
+    <div class="content">
+      <h3>Bar Flutuante</h3>
+      <div class="rating">★★★★☆</div>
+      <p>“Clima perfeito para relaxar com amigos.”</p>
+    </div>
+  </div>
+
+  <!-- CARD 4 -->
+  <div class="card">
+    <img src="https://fcf51e9cb1.clvaw-cdnwnd.com/22d6f83774c3e261d0bcb7364e77ab83/200003561-6cefa6cefc/aluguel%20de%20lancha%20em%20Pipa.jpg">
+    <div class="content">
+      <h3>Experiência Premium</h3>
+      <div class="rating">★★★★★</div>
+      <p>“Atendimento excelente e lancha impecável.”</p>
+    </div>
+  </div>
+
+  <!-- CARD 5 -->
+  <div class="card">
+    <img src="https://a.cdn-hotels.com/gdcs/production27/d1144/9d54a9e5-dc66-4249-bf1c-631e039c5225.jpg">
+    <div class="content">
+      <h3>Contato com a Natureza</h3>
+      <div class="rating">★★★★★</div>
+      <p>“Vimos golfinhos, foi emocionante!”</p>
+    </div>
+  </div>
+
+  <!-- CARD 6 -->
+  <div class="card">
+    <img src="https://tse2.mm.bing.net/th/id/OIP.mJPHN7iMm6C6cUWUVj7U-gHaFj">
+    <div class="content">
+      <h3>Pôr do Sol</h3>
+      <div class="rating">★★★★★</div>
+      <p>“Simplesmente inesquecível.”</p>
+    </div>
+  </div>
+
+  <!-- CARD 7 -->
+  <div class="card">
+    <img src="https://www.viajali.com.br/wp-content/uploads/2019/08/tibau-do-sul-5-595xh.jpg">
+    <div class="content">
+      <h3>Paisagens Únicas</h3>
+      <div class="rating">★★★★☆</div>
+      <p>“O visual é surreal, vale cada minuto.”</p>
+    </div>
+  </div>
+
+  <!-- CARD 8 -->
+  <div class="card">
+    <img src="https://tse2.mm.bing.net/th/id/OIP.bzg4p8y3wB31MIVg02nppwHaFj">
+    <div class="content">
+      <h3>Momentos Especiais</h3>
+      <div class="rating">★★★★★</div>
+      <p>“Uma das melhores experiências da viagem.”</p>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  © Rafa Boat • Passeios de Lancha em Tibau do Sul – RN
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5584999638395" target="_blank">
+  💬 WhatsApp
+</a>
+
+</main>
+
+</body>
+</html>

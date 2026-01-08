@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafa Boat Passeios de Lancha | Experiência Premium</title>
+
+<style>
+:root{
+  --preto:#0b0b0b;
+  --preto2:#121212;
+  --dourado:#d4af37;
+  --dourado2:#b8962e;
+  --branco:#ffffff;
+  --cinza:#cfcfcf;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',Arial,sans-serif;
+}
+
+body{
+  background:var(--preto);
+  color:var(--branco);
+  overflow-x:hidden;
+}
+
+/* ===== HEADER ===== */
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  padding:14px 8%;
+  background:rgba(0,0,0,.7);
+  backdrop-filter:blur(8px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+header h2{
+  color:var(--dourado);
+  font-size:18px;
+}
+
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+}
+
+nav a:last-child{
+  background:var(--dourado);
+  color:#000;
+  padding:8px 16px;
+  border-radius:20px;
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  padding:160px 8% 80px;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:50px;
+  background:
+    linear-gradient(to right, rgba(0,0,0,.85), rgba(0,0,0,.4)),
+    url("https://fcf51e9cb1.clvaw-cdnwnd.com/22d6f83774c3e261d0bcb7364e77ab83/200003735-bf10cbf10e/praia%20de%20Tibau%20do%20Sul.jpg");
+  background-size:cover;
+  background-position:center;
+}
+
+.hero h1{
+  font-size:52px;
+  line-height:1.1;
+  animation:fadeUp 1s ease forwards;
+}
+
+.hero h1 span{
+  color:var(--dourado);
+}
+
+.hero p{
+  margin-top:18px;
+  font-size:18px;
+  color:var(--cinza);
+  max-width:520px;
+  animation:fadeUp 1.3s ease forwards;
+}
+
+.hero-buttons{
+  margin-top:30px;
+  display:flex;
+  gap:16px;
+  animation:fadeUp 1.6s ease forwards;
+}
+
+.btn{
+  padding:14px 28px;
+  border-radius:30px;
+  font-weight:600;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.btn.gold{
+  background:var(--dourado);
+  color:#000;
+}
+
+.btn.gold:hover{background:var(--dourado2);}
+
+.btn.outline{
+  border:2px solid var(--dourado);
+  color:var(--dourado);
+}
+
+.btn.outline:hover{
+  background:var(--dourado);
+  color:#000;
+}
+
+/* ===== IMAGENS HERO ===== */
+.hero-images{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.hero-images img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:16px;
+  border:1px solid rgba(212,175,55,.3);
+  animation:zoomIn 1.2s ease forwards;
+}
+
+/* ===== SEÇÕES ===== */
+.section{
+  padding:90px 8%;
+  background:var(--preto2);
+}
+
+.section h2{
+  font-size:38px;
+}
+
+.section h2 span{color:var(--dourado);}
+
+.section p{
+  max-width:700px;
+  margin-top:10px;
+  color:#aaa;
+}
+
+/* ===== CARDS ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+  margin-top:40px;
+}
+
+.card{
+  background:#000;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(212,175,55,.25);
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.card .content{
+  padding:20px;
+}
+
+.card h3{
+  color:var(--dourado);
+  margin-bottom:6px;
+}
+
+/* ===== INFO ===== */
+.info{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+  margin-top:40px;
+}
+
+.info div{
+  background:#000;
+  padding:26px;
+  border-radius:18px;
+  border:1px solid rgba(212,175,55,.25);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#000;
+  padding:30px;
+  text-align:center;
+  color:#777;
+}
+
+/* ===== WHATSAPP ===== */
+.whatsapp{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:linear-gradient(135deg,var(--dourado),var(--dourado2));
+  color:#000;
+  padding:16px 22px;
+  border-radius:50px;
+  font-weight:700;
+  text-decoration:none;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);
+  animation:pulse 2s infinite;
+  z-index:999;
+}
+
+/* ===== ANIMAÇÕES ===== */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes zoomIn{
+  from{opacity:0;transform:scale(.9);}
+  to{opacity:1;transform:scale(1);}
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+/* ===== RESPONSIVO ===== */
+@media(max-width:900px){
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+  .hero-buttons{justify-content:center;}
+  header nav{display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2> Rafa Boat Passeios</h2>
+  <nav>
+    <a href="#home">Passeios</a>
+    <a href="gallery.html">Galeria</a>
+    <a href="reserve.html">Reservar</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <h1>Passeios de Lancha <span>Exclusivos</span><br>na Lagoa de Guaraíras</h1>
+    <p>Viva uma experiência premium em Tibau do Sul com conforto, segurança e paisagens inesquecíveis.</p>
+
+    <div class="hero-buttons">
+      <a href="reserve.html" class="btn gold">Reservar Agora</a>
+      <a href="gallery.html" class="btn outline">Ver Galeria</a>
+    </div>
+  </div>
+
+  <div class="hero-images">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.PiRiMV6zm0YV_b5eP4sfZAHaE6">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.WRkF98V1NUH7lOvvfOUA8wHaDV">
+    <img src="https://tse1.explicit.bing.net/th/id/OIP.t4uku1MgOqiIUnGb8qJXcgHaNK">
+    <img src="https://fcf51e9cb1.clvaw-cdnwnd.com/22d6f83774c3e261d0bcb7364e77ab83/200004529-26dde26de1/lagoa%20Guara%C3%ADras%20-%20bancos%20de%20areia-0.jpeg">
+  </div>
+</section>
+
+<section class="section">
+  <h2>Rotas <span>Exclusivas</span></h2>
+  <p>Bar molhado, bancos de areia, fauna local e cenários perfeitos para fotos inesquecíveis.</p>
+
+  <div class="grid">
+    <div class="card">
+      <img src="WhatsApp Image 2025-12-25 at 17.13.54.jpeg">
+      <div class="content">
+        <h3>Banho de argila </h3>
+        <p>Relaxamento da pele e da mente.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://fcf51e9cb1.clvaw-cdnwnd.com/22d6f83774c3e261d0bcb7364e77ab83/200004529-26dde26de1/lagoa%20Guara%C3%ADras%20-%20bancos%20de%20areia-0.jpeg">
+      <div class="content">
+        <h3>Bancos de Areia</h3>
+        <p>Perfeito para fotos e banho relaxante.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://abracepipa.com.br/wp-content/uploads/2021/09/abracepipa3-1024x674.jpeg">
+      <div class="content">
+        <h3>Fauna Local</h3>
+        <p>Contato direto com a natureza preservada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © Rafa Boat Passeios de Lancha • Tibau do Sul – RN
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5584999638395" target="_blank">
+  💬 WhatsApp
+</a>
+
+</body>
+</html>

@@ -33,22 +33,6 @@ header{
   background:linear-gradient(135deg,#d4af37,#ffd700);
 }
 .brand-title{font-weight:700}
-nav{display:flex;gap:22px}
-nav a{
-  color:#fff;
-  text-decoration:none;
-  font-weight:500;
-  position:relative;
-}
-nav a::after{
-  content:"";
-  position:absolute;
-  bottom:-6px;left:0;
-  width:0;height:2px;
-  background:#ffd700;
-  transition:.3s;
-}
-nav a:hover::after{width:100%}
 .container{max-width:900px;margin:auto;padding:24px}
 .section{
   background:#0b0b0b;
@@ -72,7 +56,7 @@ input,select{
 .btn{
   background:linear-gradient(135deg,#d4af37,#ffd700);
   color:#000;
-  padding:14px 20px;
+  padding:14px 22px;
   border:none;
   border-radius:30px;
   font-weight:700;
@@ -96,6 +80,16 @@ textarea{
   margin-top:10px;
   resize:none;
 }
+.copy-btn{
+  margin-top:10px;
+  background:#ffd700;
+  color:#000;
+  border:none;
+  border-radius:20px;
+  padding:10px 18px;
+  font-weight:700;
+  cursor:pointer;
+}
 </style>
 </head>
 
@@ -110,6 +104,7 @@ textarea{
 
 <main class="container">
 <section class="section">
+
 <h1>Reserva Premium</h1>
 <p class="small">Pagamento seguro via Pix oficial BACEN</p>
 
@@ -147,12 +142,15 @@ textarea{
 
 <div id="pixBox" class="info-box" style="display:none">
   <h3>Pagamento Pix</h3>
-  <img id="pixQr" style="max-width:220px;margin:10px auto">
+  <img id="pixQr" style="max-width:220px;margin:12px auto">
   <textarea id="pixCopy" readonly></textarea>
+  <button type="button" class="copy-btn" onclick="copiarPix()">📋 Copiar Pix</button>
   <p class="small">Pix Copia e Cola • Todos os bancos</p>
 </div>
 
-<button class="btn" style="margin-top:20px" type="submit">Finalizar WhatsApp</button>
+<button class="btn" style="margin-top:20px" type="submit">
+  Finalizar no WhatsApp
+</button>
 
 </form>
 </section>
@@ -160,7 +158,7 @@ textarea{
 
 <script>
 // ===== CONFIG PIX =====
-const PIX_KEY = "7ef8be78-ee4d-48c1-a34c-c16d5b04967";
+const PIX_KEY = "7ef8be78-ee4d-48c1-a34c-c16d5b04967c";
 const PIX_RECEIVER = "RAFA BOAT";
 const PIX_CITY = "NATAL";
 
@@ -191,10 +189,9 @@ function gerarPix(valor){
 }
 
 // ===== INICIALIZAÇÃO =====
-const timeSelect=document.getElementById("time");
-["09:00","10:20","11:40","13:00","14:20","15:40","16:20"].forEach(t=>{
-  timeSelect.innerHTML+=`<option>${t}</option>`;
-});
+const time=document.getElementById("time");
+["09:00","10:20","11:40","13:00","14:20","15:40","16:20"]
+.forEach(t=>time.innerHTML+=`<option>${t}</option>`);
 
 const people=document.getElementById("people");
 const payment=document.getElementById("payment");
@@ -207,14 +204,24 @@ function calcular(){
   const p=+people.value||0;
   const add=(payment.value==="credit"||payment.value==="debit")?5:0;
   const total=p*(70+10+add);
+
   totalEl.textContent=`R$ ${total.toFixed(2).replace(".",",")}`;
 
-  if(payment.value==="pix"&&total>0){
+  if(payment.value==="pix" && total>0){
     const copia=gerarPix(total);
     pixQr.src=`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(copia)}`;
     pixCopy.value=copia;
     pixBox.style.display="block";
-  }else pixBox.style.display="none";
+  } else {
+    pixBox.style.display="none";
+  }
+}
+
+function copiarPix(){
+  pixCopy.select();
+  pixCopy.setSelectionRange(0,99999);
+  document.execCommand("copy");
+  alert("Pix copiado com sucesso!");
 }
 
 people.oninput=calcular;

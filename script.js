@@ -1,131 +1,105 @@
-// script.js - tradução, geração de horários, cálculo e envio WhatsApp
-const translations = {
-  pt: {
-    brand: "Thunder Passeios de Lancha",
-    home_title: "Passeios de Lancha na Lagoa de Guaraíras",
-    home_sub: "Experiências privadas e seguras em Tibau do Sul — bancos de areia, bar molhado e fauna local.",
-    explore: "Explorar rotas",
-    book_now: "Reservar agora",
-    routes_title: "Rotas & Atrações",
-    routes_text: "Bar molhado, banco de areia para fotos, banho de agila, avistamento da garça azul (espécie em risco) e caranguejos goiamus.",
-    duration: "Duração estimada: 1h10 a 1h30",
-    location: "Local: Praia de Tibau do Sul — Passeios na Lagoa de Guaraíras.",
-    gallery_title: "Galeria de Imagens",
-    gallery_sub: "Fotos do passeio e pontos de parada.",
-    reserve_title: "Reservar Passeio",
-    name_label: "Nome completo",
-    people_label: "Número de pessoas",
-    time_label: "Horário disponível",
-    payment_label: "Forma de pagamento",
-    payment_credit: "Crédito (+R$5,00)",
-    payment_pix: "Pix",
-    payment_cash: "Dinheiro",
-    preservation_fee: "Taxa de preservação por pessoa: R$10,00",
-    price_per_person: "Preço por pessoa: R$70,00",
-    total_label: "Total",
-    submit_btn: "Enviar reserva por WhatsApp",
-    whatsapp_note: "Será direcionado ao WhatsApp para finalizar a reserva.",
-    replace_whatsapp: "Substitua o número WhatsApp no código pelo seu."
-  },
-  // demais idiomas iguais ao seu código…
-};
+// ================= CONFIG PIX =================
+const PIX_KEY = "7ef8be78-ee4d-48c1-a34c-c16d5b04967";
+const PIX_RECEIVER = "RAFA BOAT";
+const PIX_CITY = "NATAL";
 
-// aplicar idioma
-function setLanguage(lang){
-  const t = translations[lang] || translations['pt'];
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const key = el.dataset.i18n;
-    if(t[key]) el.textContent = t[key];
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
-    const key = el.dataset.i18nPlaceholder;
-    if(t[key]) el.placeholder = t[key];
-  });
+// ================= CRC16 =================
+function crc16(payload) {
+  let polinomio = 0x1021;
+  let resultado = 0xFFFF;
+
+  for (let i = 0; i < payload.length; i++) {
+    resultado ^= payload.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) {
+      resultado = (resultado & 0x8000)
+        ? (resultado << 1) ^ polinomio
+        : resultado << 1;
+      resultado &= 0xFFFF;
+    }
+  }
+  return resultado.toString(16).toUpperCase().padStart(4, "0");
 }
 
-// gerar horários
-function generateTimes(){
+// ================= EMV PIX =================
+function gerarPixCopiaECola(valor) {
+  const valorFormatado = Number(valor).toFixed(2);
+
+  const payload =
+    "000201" +
+    "010212" +
+    "26" +
+    ("0014BR.GOV.BCB.PIX" +
+      "01" + PIX_KEY.length.toString().padStart(2, "0") + PIX_KEY).length
+      .toString()
+      .padStart(2, "0") +
+    "0014BR.GOV.BCB.PIX" +
+    "01" + PIX_KEY.length.toString().padStart(2, "0") + PIX_KEY +
+    "52040000" +
+    "5303986" +
+    "54" + valorFormatado.length.toString().padStart(2, "0") + valorFormatado +
+    "5802BR" +
+    "59" + PIX_RECEIVER.length.toString().padStart(2, "0") + PIX_RECEIVER +
+    "60" + PIX_CITY.length.toString().padStart(2, "0") + PIX_CITY +
+    "62070503***" +
+    "6304";
+
+  const crc = crc16(payload);
+  return payload + crc;
+}
+
+// ================= HORÁRIOS =================
+function generateTimes() {
   const times = [];
   let h = 9, m = 0;
-  while (h < 17){
-    const hh = String(h).padStart(2,'0');
-    const mm = String(m).padStart(2,'0');
-    times.push(`${hh}:${mm}`);
+  while (h < 17) {
+    times.push(`${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`);
     m += 20;
-    if(m>=60){ h+=1; m-=60; }
-    if(h===16 && m>20) break;
+    if (m >= 60) { h++; m -= 60; }
+    if (h === 16 && m > 20) break;
   }
-  if(!times.includes("16:20")) times.push("16:20");
+  if (!times.includes("16:20")) times.push("16:20");
   return times;
 }
 
-document.addEventListener('DOMContentLoaded',()=>{
+document.addEventListener("DOMContentLoaded", () => {
 
-  // idioma
-  const langEl = document.getElementById('lang');
-  if(langEl){
-    langEl.addEventListener('change', ()=> setLanguage(langEl.value));
-    setLanguage(langEl.value || 'pt');
-  } else setLanguage('pt');
+  const people = document.getElementById("people");
+  const payment = document.getElementById("payment");
+  const totalBox = document.getElementById("total");
+  const pixBox = document.getElementById("pixBox");
+  const pixQr = document.getElementById("pixQr");
+  const pixCopy = document.getElementById("pixCopy");
+  const timeSelect = document.getElementById("time");
 
-  // horários
-  const timeSelect = document.getElementById('time');
-  if(timeSelect){
-    generateTimes().forEach(t=>{
-      const opt = document.createElement('option');
-      opt.value=t;
-      opt.textContent=t;
-      timeSelect.appendChild(opt);
-    });
-  }
+  generateTimes().forEach(t=>{
+    const o=document.createElement("option");
+    o.value=t; o.textContent=t;
+    timeSelect.appendChild(o);
+  });
 
-  // cálculo do total
-  const peopleInput = document.getElementById('people');
-  const paymentSelect = document.getElementById('payment');
-  const totalBox = document.getElementById('total');
-
-  function calcularTotal() {
-    const pessoas = parseInt(peopleInput.value) || 0;
-    const pagamento = paymentSelect.value;
-
-    const precoPorPessoa = 70;
-    const taxaPreservacaoPorPessoa = 10;
-
-    // AQUI ESTÁ O AJUSTE CORRETO
-    const adicionalPorPessoa = (pagamento === 'credit' || pagamento === 'debit') ? 5 : 0;
+  function calcular() {
+    const pessoas = parseInt(people.value) || 0;
+    const adicional = (payment.value === "credit" || payment.value === "debit") ? 5 : 0;
 
     const total =
-        pessoas * precoPorPessoa +
-        pessoas * taxaPreservacaoPorPessoa +
-        pessoas * adicionalPorPessoa;
+      pessoas * 70 +
+      pessoas * 10 +
+      pessoas * adicional;
 
-    totalBox.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    totalBox.textContent = `R$ ${total.toFixed(2).replace(".", ",")}`;
+
+    if (payment.value === "pix" && total > 0) {
+      const copiaCola = gerarPixCopiaECola(total);
+      pixQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(copiaCola)}`;
+      pixCopy.value = copiaCola;
+      pixBox.style.display = "block";
+    } else {
+      pixBox.style.display = "none";
+    }
   }
 
-  peopleInput.addEventListener('input', calcularTotal);
-  paymentSelect.addEventListener('change', calcularTotal);
-  calcularTotal();
-
-  // envio WhatsApp
-  const form = document.getElementById('reserveForm');
-  if(form){
-    form.addEventListener('submit', e=>{
-      e.preventDefault();
-
-      const name = document.getElementById('name').value.trim();
-      const people = parseInt(peopleInput.value||1);
-      const time = document.getElementById('time').value;
-      const payment = document.getElementById('payment').value;
-      const total = totalBox.textContent;
-
-      const msg = encodeURIComponent(
-        `Reserva Thunder\nNome: ${name}\nPessoas: ${people}\nHorário: ${time}\nPagamento: ${payment}\nTotal: ${total}`
-      );
-
-      const waNumber = "5584999045759";
-
-      window.open(`https://wa.me/${waNumber}?text=${msg}`, "_blank");
-    });
-  }
+  people.addEventListener("input", calcular);
+  payment.addEventListener("change", calcular);
+  calcular();
 
 });

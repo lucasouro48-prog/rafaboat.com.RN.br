@@ -1,5 +1,5 @@
 // ================= CONFIG PIX =================
-const PIX_KEY = "7ef8be78-ee4d-48c1-a34c-c16d5b04967";
+const PIX_KEY = "7ef8be78-ee4d-48c1-a34c-c16d5b04967c";
 const PIX_RECEIVER = "RAFA BOAT";
 const PIX_CITY = "NATAL";
 
@@ -103,3 +103,4 @@ document.addEventListener("DOMContentLoaded", () => {
   calcular();
 
 });
+

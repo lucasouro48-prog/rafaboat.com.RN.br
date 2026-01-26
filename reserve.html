@@ -6,7 +6,6 @@
 <title>Reserva — Rafa Boat</title>
 
 <style>
-/* ===== RESET ===== */
 *{margin:0;padding:0;box-sizing:border-box}
 body{
   font-family:Arial,Helvetica,sans-serif;
@@ -14,8 +13,6 @@ body{
   color:#fff;
   padding-top:90px;
 }
-
-/* ===== HEADER FIXO ===== */
 header{
   position:fixed;
   top:0;left:0;
@@ -29,22 +26,13 @@ header{
   justify-content:space-between;
   padding:14px 24px;
 }
-
-/* ===== BRAND ===== */
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
   width:40px;height:40px;
   border-radius:50%;
   background:linear-gradient(135deg,#d4af37,#ffd700);
-  color:#000;
-  font-weight:900;
-  display:flex;
-  align-items:center;
-  justify-content:center;
 }
 .brand-title{font-weight:700}
-
-/* ===== MENU ===== */
 nav{display:flex;gap:22px}
 nav a{
   color:#fff;
@@ -61,11 +49,7 @@ nav a::after{
   transition:.3s;
 }
 nav a:hover::after{width:100%}
-
-/* ===== CONTAINER ===== */
 .container{max-width:900px;margin:auto;padding:24px}
-
-/* ===== SECTION ===== */
 .section{
   background:#0b0b0b;
   border:1px solid rgba(255,215,0,.15);
@@ -76,8 +60,6 @@ nav a:hover::after{width:100%}
 h1{font-size:28px;color:#ffd700;margin-bottom:6px}
 h4{color:#ffd700;margin-bottom:8px}
 .small{font-size:14px;opacity:.85}
-
-/* ===== FORM ===== */
 .form-row{display:flex;gap:14px;margin-top:14px}
 label{font-size:14px;opacity:.9}
 input,select{
@@ -90,8 +72,6 @@ input,select{
   color:#fff;
 }
 input:focus,select:focus{outline:none;border-color:#ffd700}
-
-/* ===== BUTTON ===== */
 .btn{
   background:linear-gradient(135deg,#d4af37,#ffd700);
   color:#000;
@@ -102,8 +82,6 @@ input:focus,select:focus{outline:none;border-color:#ffd700}
   cursor:pointer;
 }
 .btn:hover{opacity:.9}
-
-/* ===== PIX BOX ===== */
 .info-box{
   background:#050505;
   border:1px dashed #ffd700;
@@ -112,8 +90,6 @@ input:focus,select:focus{outline:none;border-color:#ffd700}
   text-align:center;
   margin-top:18px;
 }
-
-/* ===== STATUS ===== */
 #statusReserva{
   display:none;
   margin-top:14px;
@@ -186,7 +162,7 @@ input:focus,select:focus{outline:none;border-color:#ffd700}
       <h4>Pagamento Pix</h4>
       <p>Escaneie o QR Code</p>
       <img id="pixQr" style="max-width:220px;border-radius:12px;margin:12px auto">
-      <p><strong>Chave Pix:</strong>7ef8be78-ee4d-48c1-a34c-c16d5b04967c</p>
+      <p><strong>Chave Pix:</strong><br>7ef8be78-ee4d-48c1-a34c-c16d5b04967</p>
     </div>
 
     <div style="margin-top:20px">
@@ -201,64 +177,57 @@ input:focus,select:focus{outline:none;border-color:#ffd700}
 </main>
 
 <script>
-/* HORÁRIOS */
-const timeSelect=document.getElementById("time");
-["09:00","10:20","11:40","13:00","14:20","15:40","16:20"]
-.forEach(h=>{
+const timeSelect = document.getElementById("time");
+["09:00","10:20","11:40","13:00","14:20","15:40","16:20"].forEach(h=>{
   const o=document.createElement("option");
   o.value=h;o.textContent=h;
   timeSelect.appendChild(o);
 });
 
-/* TOTAL + PIX */
-const people=document.getElementById("people");
-const payment=document.getElementById("payment");
-const totalEl=document.getElementById("total");
+const people = document.getElementById("people");
+const payment = document.getElementById("payment");
+const totalEl = document.getElementById("total");
+const pixBox = document.getElementById("pixBox");
+const pixQr = document.getElementById("pixQr");
+const reserveForm = document.getElementById("reserveForm");
 
-function gerarPix(valor){
-  const payload=`PIX RAFA BOAT ${valor}`;
-  document.getElementById("pixQr").src=
-  `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(payload)}`;
+const CHAVE_PIX = "7ef8be78-ee4d-48c1-a34c-c16d5b04967";
+
+function gerarPix(){
+  pixQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${CHAVE_PIX}`;
 }
 
 function calcular(){
-  const p=parseInt(people.value)||0;
-  const add=(payment.value==="credit"||payment.value==="debit")?5:0;
-  const total=p*(70+5+add);
-  totalEl.textContent=`R$ ${total.toFixed(2).replace('.',',')}`;
+  const p = parseInt(people.value)||0;
+  const add = (payment.value==="credit"||payment.value==="debit") ? 5 : 0;
+  const total = p * (70 + 10 + add);
+  totalEl.textContent = `R$ ${total.toFixed(2).replace('.',',')}`;
 
   if(payment.value==="pix"){
     pixBox.style.display="block";
-    gerarPix(total.toFixed(2));
-  }else{
+    gerarPix();
+  } else {
     pixBox.style.display="none";
   }
 }
-people.oninput=calcular;
-payment.onchange=calcular;
-document.addEventListener("DOMContentLoaded",calcular);
 
-/* WHATSAPP */
-reserveForm.addEventListener("submit",e=>{
+people.oninput = calcular;
+payment.onchange = calcular;
+document.addEventListener("DOMContentLoaded", calcular);
+
+reserveForm.addEventListener("submit", e=>{
   e.preventDefault();
-  const msg=`Reserva Rafa Boat%0A
+  const msg = `Reserva Rafa Boat%0A
 Nome: ${name.value}%0A
 Pessoas: ${people.value}%0A
 Horário: ${time.value}%0A
 Pagamento: ${payment.value}%0A
 Total: ${totalEl.textContent}`;
 
-  window.open(`https://wa.me/558499048190?text=${msg}`,"_blank");
-
+  window.open(`https://wa.me/558499048190?text=${msg}`, "_blank");
   statusReserva.style.display="block";
-  setTimeout(()=>{
-    reserveForm.reset();
-    calcular();
-  },2000);
 });
 </script>
 
 </body>
 </html>
-
-
